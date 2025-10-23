@@ -737,10 +737,6 @@ class Cell:
             data = self._latex_escape(data, fmt, output_format)
 
             dfmt = fmt.get(datatype)
-            try:
-                content = dfmt % (data,)
-            except TypeError:  # dfmt is not a substitution string
-                content = dfmt
         else:
             raise ValueError('Unknown cell datatype: %s' % datatype)
         align = self.alignment(output_format, **fmt)
